@@ -17,7 +17,7 @@ File names, component names and folder structure follow `REQUIREMENTS.md` §8. N
 | C1 | WhatsApp: brief said none; earlier requirements had a floating and a contact-page button | **No WhatsApp anywhere.** `REQUIREMENTS.md` updated. |
 | C2 | Contact form: brief said display-only; earlier requirements had validation, error summary and success state | **Display-only:** editable fields, disabled submit, no validation, no submission, no storage. This reverses the earlier validation decision. `REQUIREMENTS.md` §6 rewritten. |
 | C3 | "Request a quote" CTAs lead to a form that cannot be submitted | **Keep** "Request a quote" / «اطلب عرض سعر» (owner decision). |
-| C4 | Light theme vs navy "dark sections" | **Navy limited to one closing band per page** (Home and Service detail); header and footer stay light. `REQUIREMENTS.md` §9 updated. |
+| C4 | Light theme vs navy "dark sections" | **Navy limited to one closing band per page** (Home and Service detail); header and footer stay light. `REQUIREMENTS.md` §9 updated. *Updated 2026-12-06 by D9: every closing CTA section is now an image-backed navy band; still at most one per page.* |
 | C5 | Missing subtle border token | **`border-subtle` `#E3DED5` added.** |
 | C6 | Breadcrumbs not defined in requirements | **Added** to `REQUIREMENTS.md` §5, §8, §12. |
 | C7 | Gallery needs more images than the prompt set provides | **Two images per project** (cover + detail), no repeats, no lightbox. |
@@ -70,7 +70,7 @@ Approved palette from `REQUIREMENTS` (unchanged):
 
 ### 2.2 Where colors go
 - **Page backgrounds:** white and stone alternate to create section rhythm. Default order: white, stone, white, stone. Never two adjacent sections with the same background unless separated by a hairline.
-- **Navy:** text, logo, and **at most one navy band per page** (the closing CtaBand, only on Home and Service detail, see §3). The header and footer stay light. This is the working interpretation of "light theme" (D1).
+- **Navy:** text, logo, and **at most one navy band per page**: the page's closing CTA section (CtaBand on Home and Service detail, CtaStrip on About, Services, Projects, Project detail; see §3.10 and D9). Every closing band is image-backed (`cta-bg` under the flat navy scrim). The header and footer stay light. This is the working interpretation of "light theme" (D1, updated by D9).
 - **Gold (`accent`):** primary button fills, 1px/2px active-nav underline, small icon accents, the closing CtaBand's button. Gold-coloured text on light backgrounds is always `accent-strong`.
 - **Headings:** `navy`. **Body:** `ink`. **Captions/meta:** `ink-muted`.
 - **No gradients**, except a flat navy scrim over the closing-band image (see §3.1).
@@ -107,7 +107,7 @@ Approved palette from `REQUIREMENTS` (unchanged):
 | Variant | Look | Use |
 |---|---|---|
 | Primary | `accent` fill, `navy` text, 6px radius, weight 600 | One primary action per viewport |
-| Secondary | `navy` fill, `white` text | Alternative strong action |
+| Secondary | `navy` fill, `white` text | Alternative strong action; header "Request a quote" CTA, desktop and mobile menu (D8) |
 | Outline | 1px `navy` border, `navy` text, transparent | Secondary actions on light |
 | On-dark | 1px `white` border, `white` text | Secondary action on navy band |
 | Text link | `navy` text, underline on hover, trailing arrow (flips in RTL) | Inline "view all", "read more" |
@@ -136,7 +136,7 @@ Every page: light header at top, light footer at bottom. Inner pages begin with 
 6. **Sample testimonials (white).** One large pull-quote (H3-scale, start-aligned, 7/12) with two smaller quotes stacked beside it (5/12). Each marked "Sample testimonial". No stars, no ratings, no photos.
 7. **Closing CtaBand (navy, image-backed).** `cta-bg` image under a flat navy scrim (about 75% opacity, enough to keep text above 9:1), H2 in `white`, one lead line, primary button + on-dark button. This is the page's single navy band.
 
-CTA placements: hero (primary), band (primary). Header button always present.
+CTA placements: hero (primary), band (primary). Header button always present (secondary/navy, D8), so the hero primary is the only gold-filled button in the first viewport.
 
 ### 3.2 About — *signature: editorial opening with a wide image, numbered values, honest placeholder credentials*
 1. Page header (breadcrumb, H1, lead).
@@ -145,24 +145,24 @@ CTA placements: hero (primary), band (primary). Header button always present.
 4. **Values (stone).** 4 values in a 2×2 grid separated by hairlines (not boxed): numeral, H3, short line.
 5. **Leadership team, sample (white).** 3–4 tiles. **No portraits** (no faces): each tile is a square `stone` block with large initials in `navy` (Display-scale, weight 600), name, role, small "Sample" tag.
 6. **Credentials, sample (stone).** A row of 4 placeholder boxes with **dashed `border-strong` borders**, an icon, and the label "Sample — license details would appear here". The dashed style signals honestly that these are placeholders. No real badges or certification marks.
-7. **CtaStrip** (light, compact).
+7. **CtaStrip** (compact, image-backed navy; D9).
 
 ### 3.3 Services — *signature: alternating feature rows*
 1. Page header.
 2. **Four feature rows**, alternating image side (image 6/12, text 6/12; sides mirror in RTL while text always starts at the reading start). Each row: service image (4:3), numeral, H2, 2-sentence summary, 3 included-items with check icons, text link "Learn more". Row spacing `py-12 md:py-16`, hairline between rows. Backgrounds alternate white/stone per row.
-3. **CtaStrip** (light, compact).
+3. **CtaStrip** (compact, image-backed navy; D9).
 
 ### 3.4 Service detail — *signature: full-width banner image + second navy band*
 1. Breadcrumb, then a **banner image** (16:9, full container width) at the top, then title block below it (eyebrow = service number, H1, lead) in a 7/5 split with a small "At a glance" list (3 facts, `ink-muted`) at the end column.
 2. **What's included (stone).** Two-column checklist with hairlines (check icon, text).
 3. **How we deliver this service (white).** Vertical numbered timeline (4 steps, hairline spine at the reading start, large numerals).
 4. **Service FAQ (stone).** 3–4 native `<details>` rows, narrow column (max 768px, centered).
-5. **Closing CtaBand (navy, flat, no image).** H2 specific to the service, primary button. This is the page's single navy band.
+5. **Closing CtaBand (navy, image-backed; D9).** `cta-bg` under the same flat navy scrim as Home, H2 specific to the service, primary button. This is the page's single navy band.
 
 ### 3.5 Projects — *signature: photo-led grid with filter chips*
 1. Page header, then **filter chips** row directly below (All / New build / Finishing / Renovation): pill-shaped, 44px high, outline when idle, `navy` fill with `white` text when selected, `aria-pressed`. Selected state must not rely on color alone (also a check icon or weight change).
 2. **Grid (white).** 6 photo-led tiles, 3:2 crops, **3 columns on lg+, 2 on md, 1 on mobile**. Below each image: type tag (14px, `accent-strong`), H3 title, sample city (`ink-muted`). Hover: image scale 1.03 and title underline (motion-safe). No card borders, no shadows.
-3. **CtaStrip** (light, compact).
+3. **CtaStrip** (compact, image-backed navy; D9).
 
 ### 3.6 Project detail — *signature: facts bar + editorial narrative + two-up gallery*
 1. Breadcrumb, H1, one-line summary.
@@ -170,7 +170,7 @@ CTA placements: hero (primary), band (primary). Header button always present.
 3. **Cover image** (16:9, full container width).
 4. **Narrative (white).** Two columns: at the start, sticky small "Project summary" in `ink-muted`; at the end, three blocks with H3: **Challenge, Solution, Result** (text only, no numbers or invented statistics).
 5. **Gallery (stone).** See §4.5. A two-up asymmetric grid (7/12 + 5/12). **No lightbox.** (Gallery size: D4.)
-6. **CtaStrip** (light) with the line "Interested in a similar project?" and a text link back to all projects.
+6. **CtaStrip** (compact, image-backed navy; D9) with the line "Interested in a similar project?" and a text link (white, on-dark) back to all projects.
 
 ### 3.7 FAQ — *signature: narrow reading column with a sticky aside*
 1. Page header.
@@ -196,7 +196,7 @@ Centered column on white, generous vertical space. Large "404" numerals in `navy
 | Home | Edge-bleeding split hero, editorial hairline service list, image-backed navy band |
 | About | Wide image opening, numbered values, dashed placeholder credentials |
 | Services | Alternating image/text feature rows |
-| Service detail | Full-width banner, vertical timeline, flat navy band |
+| Service detail | Full-width banner, vertical timeline, image-backed navy band |
 | Projects | Filter chips, photo-led 3-up grid |
 | Project detail | Facts bar, sticky summary, asymmetric gallery |
 | FAQ | Sticky aside, narrow reading column |
@@ -204,7 +204,7 @@ Centered column on white, generous vertical space. Large "404" numerals in `navy
 | 404 | Typographic only |
 All share: same header/footer, tokens, type scale, button/hairline language, breadcrumb style, and photography grade.
 
-**Closing patterns.** `CtaBand` (navy; image-backed on Home, flat on Service detail) appears **only** on those two pages. `CtaStrip` (light, one line + button, hairline top and bottom, stone background) appears on About, Services, Projects, Project detail. FAQ uses its aside; Contact and 404 have none.
+**Closing patterns (updated by D9, 2026-12-06).** Every closing CTA section is **image-backed**: the decorative `cta-bg` image (`alt=""`, lazy) under a flat navy scrim (about 75% opacity), white text, accent focus outlines (`data-surface="dark"`). Layouts are unchanged. `CtaBand` (centered H2, optional lead, primary + optional on-dark button) appears on Home and Service detail. `CtaStrip` (compact: one line + primary button, or a white text link on Project detail; side by side on `md+`, stacked below) appears on About, Services, Projects, Project detail. If the image is missing, either band falls back to flat navy. FAQ uses its aside; Contact and 404 have none.
 
 ---
 
@@ -215,12 +215,12 @@ All share: same header/footer, tokens, type scale, button/hairline language, bre
 - Layout: logo at the start; nav links (6: Home, About, Services, Projects, FAQ, Contact) centered/near the end; language switcher; header CTA button at the end. All mirrored in RTL.
 - Nav links: 16px weight 500, `navy`. Hover: underline. **Active: `aria-current="page"` plus a 2px `accent` underline and weight 600** (not color alone).
 - Language switcher: small text link, `ink-muted` with `navy` hover, link text in its own language ("English" / "العربية"), globe icon optional.
-- Header CTA: Primary button labelled "Request a quote" / «اطلب عرض سعر» (D3).
+- Header CTA: **Secondary** button (`navy` fill, `white` text) labelled "Request a quote" / «اطلب عرض سعر» (D3, D8). Not gold, so a page's primary CTA stays the only gold-filled button in view (§8 rule 3).
 - **Logo:** simple SVG wordmark lockup: Arabic "بنيان" in Cairo 700 `navy`, with "BONYAN CONTRACTING" in Inter 600, small, tracked, beneath or beside it, and a single short `accent` bar as the only mark. No icon-in-circle, no building clip-art.
 
 ### 4.2 Mobile navigation (below `lg`)
 - Header shows logo, language switcher (compact), and a 44×44 menu button (`aria-expanded`, `aria-controls`).
-- Opens as a **dropdown panel under the header** (not a full-screen overlay, no page scrim, no focus trap): `white`, `border-subtle` top hairline, links as 56px rows separated by hairlines, 18px text, CTA button at the bottom (full width). Scrolls internally if tall.
+- Opens as a **dropdown panel under the header** (not a full-screen overlay, no page scrim, no focus trap): `white`, `border-subtle` top hairline, links as 56px rows separated by hairlines, 18px text, CTA button at the bottom (full width, same **Secondary**/navy variant as the desktop header CTA, D8). Scrolls internally if tall.
 - Closes on Esc, on link click, and on toggle; focus returns to the toggle. Open/close 200ms (motion-safe).
 
 ### 4.3 Footer
@@ -274,7 +274,7 @@ All photography is **AI-generated concept imagery**, produced from `IMAGE_PROMPT
 
 **Delivery:** responsive WebP variants per `REQUIREMENTS` §10 (hero eager, everything else lazy, always with width/height and bilingual alt). A flat `stone` placeholder shows until an image exists.
 
-**Image budget per page** (from the current prompt set): Home hero, 3 project covers, closing-band image; About 1; Services 4 service images; Service detail 1 (the service image, as banner); Projects 6 covers; Project detail 2 (cover + detail); FAQ, Contact, 404 none. Project galleries use the two images per project (D4).
+**Image budget per page** (from the current prompt set): Home hero, 3 project covers, closing-band image; About 1; Services 4 service images; Service detail 1 (the service image, as banner); Projects 6 covers; Project detail 2 (cover + detail); FAQ, Contact, 404 none. Since D9, About, Services, Service detail, Projects and Project detail also show the closing-band image (`cta-bg`, the same slot on every page, so not a duplicate in the sense above). Project galleries use the two images per project (D4).
 
 ---
 
@@ -361,13 +361,15 @@ Do not:
 
 | ID | Decision | Outcome |
 |---|---|---|
-| D1 | Light theme with navy limited to one closing band (Home, Service detail) | Approved |
+| D1 | Light theme with navy limited to one closing band (Home, Service detail) | Approved; extended by D9 (closing band on every page that has a closing CTA, still at most one per page) |
 | D2 | `border-subtle` `#E3DED5` token | Approved |
 | D3 | CTA wording | Keep "Request a quote" / «اطلب عرض سعر» |
 | D4 | Project gallery size | Two images per project, no repeats |
 | D5 | No WhatsApp; display-only form | Confirmed |
 | D6 | "Required" markers on fields | None (nothing is validated) |
 | D7 | Footer credit line for Ascendra Tech | Not included |
+| D8 | Header "Request a quote" CTA vs one gold-filled button per viewport (§8 rule 3) | Header CTA uses **Secondary** (`navy` fill, `white` text) on desktop and in the mobile menu, consistently. The Home hero primary CTA stays gold (`accent` fill, `navy` text) and is the page's main action; hero and closing-band CTAs are unchanged. The header itself stays light: a navy button is not a navy surface or band (§2.2, §8 rule 8). |
+| D9 | Closing CTA backgrounds (owner decision, 2026-12-06) | **All closing CTA sections use architectural photography under a dark navy overlay.** The Service detail CtaBand and the CtaStrip (About, Services, Projects, Project detail) change from flat backgrounds to `cta-bg` under the same flat navy scrim (~75%) as the Home band. Copy, layout, typography, button styles, spacing and responsive behaviour are unchanged; strip text and the Project detail text link turn white for contrast. `cta-bg` is reused because it is the image made for this slot (§5: no project or service image fills a different slot). FAQ aside, Contact and 404 are not closing CTA sections and are unchanged. |
 
 ---
 

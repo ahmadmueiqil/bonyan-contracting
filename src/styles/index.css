@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+
+/*
+ * Fonts (REQUIREMENTS §9): self-hosted from @fontsource, subsets arabic + latin only,
+ * weights 400/600/700 only, font-display: swap. Declared here (not via the packages' CSS)
+ * because their per-subset files carry no unicode-range and their combined files add latin-ext.
+ */
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/cairo/files/cairo-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/cairo/files/cairo-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/cairo/files/cairo-arabic-600-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/cairo/files/cairo-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/cairo/files/cairo-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/cairo/files/cairo-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* Design tokens (REQUIREMENTS §9, DESIGN_DIRECTION §2). Use token names, never raw hex. */
+@theme {
+  /* Only the approved palette exists: Tailwind's default colors are removed. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-navy: #0f2a43;
+  --color-accent: #c8963e;
+  --color-accent-strong: #8a5e14;
+  --color-stone: #f5f3ef;
+  --color-ink: #1a1a1a;
+  --color-ink-muted: #4b5563;
+  --color-border-strong: #6b7280;
+  --color-border-subtle: #e3ded5;
+  --color-error: #b3261e;
+  --color-success: #1e6b3a;
+
+  --font-ar: 'Cairo', system-ui, sans-serif;
+  --font-en: 'Inter', system-ui, sans-serif;
+
+  /* Fluid type scale, 360px -> 1280px viewport (DESIGN_DIRECTION §2.3). */
+  --text-display: clamp(2.5rem, 1.913rem + 2.609vw, 4rem);
+  --text-h1: clamp(2rem, 1.609rem + 1.739vw, 3rem);
+  --text-h2: clamp(1.75rem, 1.457rem + 1.304vw, 2.5rem);
+  --text-h3: clamp(1.25rem, 1.152rem + 0.435vw, 1.5rem);
+  --text-h4: 1.125rem;
+  --text-lead: clamp(1.125rem, 1.076rem + 0.217vw, 1.25rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  /* Content container: 1200px max (REQUIREMENTS §9). */
+  --container-page: 75rem;
+}
+
+/*
+ * Home hero (lg+): the image starts at the 5/12 column line of the 1200px container and bleeds
+ * to the viewport edge (DESIGN_DIRECTION §3.1). Mirrors the Container box: max-width
+ * --container-page with 2rem gutters at lg.
+ */
+@utility hero-bleed-start {
+  inset-inline-start: calc(
+    max((100% - var(--container-page)) / 2, 0px) + 2rem + (min(100%, var(--container-page)) - 4rem) * 5 / 12
+  );
+}
+
+@layer base {
+  html {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+  }
+
+  /* Font and line height follow the language of the element that declares `lang`. */
+  [lang|='ar'] {
+    font-family: var(--font-ar);
+    line-height: 1.8;
+  }
+
+  [lang|='en'] {
+    font-family: var(--font-en);
+    line-height: 1.6;
+  }
+
+  :is(h1, h2, h3, h4):lang(ar) {
+    line-height: 1.35;
+  }
+
+  :is(h1, h2, h3, h4):lang(en) {
+    line-height: 1.2;
+  }
+
+  /* Headings are navy (DESIGN_DIRECTION §2.2); slight negative tracking on English H1 only. */
+  :is(h1, h2, h3, h4) {
+    color: var(--color-navy);
+  }
+
+  h1:lang(en) {
+    letter-spacing: -0.01em;
+  }
+
+  /* Keep anchor targets clear of the sticky header (64px / 72px). */
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  /*
+   * Focus (REQUIREMENTS §9): 2px outline, 2px offset, never animated. Navy on light surfaces,
+   * accent on navy surfaces (mark navy containers with data-surface="dark").
+   */
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 2px;
+  }
+
+  [data-surface='dark'] :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  /* Programmatic focus target after route changes (useRouteFocus): no outline on the heading. */
+  h1[tabindex='-1']:focus:not(:focus-visible) {
+    outline: none;
+  }
+}

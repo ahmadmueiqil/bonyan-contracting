@@ -24,3 +24,5 @@ Thumbs.db
 # Editor settings
 .vscode/
 .idea/
+# Server-render bundle (temporary prerender build output)
+dist-ssr/
